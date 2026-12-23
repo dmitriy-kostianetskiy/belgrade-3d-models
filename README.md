@@ -128,6 +128,24 @@ https://raw.githubusercontent.com/dmitriy-kostianetskiy/belgrade-3d-models/main/
 
 Models are binary glTF, in metres, Y-up, with +X pointing east and the origin at ground level in the centre. A kepler.gl 3D layer draws one model for all its points, so each landmark has its own one-point dataset in `point.csv`: add it, create a 3D layer on it with the model's link, and keep the size scale at 1. The Victor is already drawn 2.5 times life size.
 
+## Moving vehicles
+
+For a kepler.gl trip layer with a 3D model: `trips.geojson` holds closed loops along OpenStreetMap roads (routed by OSRM, © OpenStreetMap contributors), so the animation repeats without a jump. The models face +X; set roll to 90 and hide the trail with opacity 0.
+
+| Vehicle | Cars | Model | Trips |
+|---|---|---|---|
+| Red cars | 7 | [model.glb](https://raw.githubusercontent.com/dmitriy-kostianetskiy/belgrade-3d-models/main/models/auto-crveni/model.glb) | [trips.geojson](models/auto-crveni/trips.geojson) |
+| Blue cars | 6 | [model.glb](https://raw.githubusercontent.com/dmitriy-kostianetskiy/belgrade-3d-models/main/models/auto-plavi/model.glb) | [trips.geojson](models/auto-plavi/trips.geojson) |
+| Taxis | 6 | [model.glb](https://raw.githubusercontent.com/dmitriy-kostianetskiy/belgrade-3d-models/main/models/taksi/model.glb) | [trips.geojson](models/taksi/trips.geojson) |
+| Green cars | 6 | [model.glb](https://raw.githubusercontent.com/dmitriy-kostianetskiy/belgrade-3d-models/main/models/auto-zeleni/model.glb) | [trips.geojson](models/auto-zeleni/trips.geojson) |
+| City buses | 6 | [model.glb](https://raw.githubusercontent.com/dmitriy-kostianetskiy/belgrade-3d-models/main/models/autobus/model.glb) | [trips.geojson](models/autobus/trips.geojson) |
+
+![Red cars](models/auto-crveni/preview.png)
+![Blue cars](models/auto-plavi/preview.png)
+![Taxis](models/taksi/preview.png)
+![Green cars](models/auto-zeleni/preview.png)
+![City buses](models/autobus/preview.png)
+
 ## Adding a model
 
 The shared style (palette, ink outlines, painted shading, glTF export) is in `toon.py`. Outlines and positions of the buildings come from [OpenStreetMap](https://www.openstreetmap.org/copyright) contributors.
