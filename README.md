@@ -17,6 +17,10 @@ Cartoon-style 3D models of Belgrade landmarks, made to go with the [Toon Map Bel
 | Kula Beograd | 44.805450 | 20.446735 | [model.glb](https://raw.githubusercontent.com/dmitriy-kostianetskiy/belgrade-3d-models/main/models/kula-beograd/model.glb) | [point.csv](models/kula-beograd/point.csv) |
 | Kula na Gardošu | 44.848307 | 20.409746 | [model.glb](https://raw.githubusercontent.com/dmitriy-kostianetskiy/belgrade-3d-models/main/models/kula-gardos/model.glb) | [point.csv](models/kula-gardos/point.csv) |
 | Palata Albanija | 44.815146 | 20.460052 | [model.glb](https://raw.githubusercontent.com/dmitriy-kostianetskiy/belgrade-3d-models/main/models/palata-albanija/model.glb) | [point.csv](models/palata-albanija/point.csv) |
+| Palata Srbija | 44.820364 | 20.427610 | [model.glb](https://raw.githubusercontent.com/dmitriy-kostianetskiy/belgrade-3d-models/main/models/palata-srbija/model.glb) | [point.csv](models/palata-srbija/point.csv) |
+| Muzej savremene umetnosti | 44.819578 | 20.442390 | [model.glb](https://raw.githubusercontent.com/dmitriy-kostianetskiy/belgrade-3d-models/main/models/muzej-savremene-umetnosti/model.glb) | [point.csv](models/muzej-savremene-umetnosti/point.csv) |
+| Stadion Rajko Mitić | 44.783156 | 20.464522 | [model.glb](https://raw.githubusercontent.com/dmitriy-kostianetskiy/belgrade-3d-models/main/models/stadion-rajko-mitic/model.glb) | [point.csv](models/stadion-rajko-mitic/point.csv) |
+| Saborna crkva | 44.818120 | 20.452243 | [model.glb](https://raw.githubusercontent.com/dmitriy-kostianetskiy/belgrade-3d-models/main/models/saborna-crkva/model.glb) | [point.csv](models/saborna-crkva/point.csv) |
 
 ![Hram Svetog Save](models/hram-svetog-save/preview.png)
 
@@ -43,6 +47,14 @@ Cartoon-style 3D models of Belgrade landmarks, made to go with the [Toon Map Bel
 ![Kula na Gardošu](models/kula-gardos/preview.png)
 
 ![Palata Albanija](models/palata-albanija/preview.png)
+
+![Palata Srbija](models/palata-srbija/preview.png)
+
+![Muzej savremene umetnosti](models/muzej-savremene-umetnosti/preview.png)
+
+![Stadion Rajko Mitić](models/stadion-rajko-mitic/preview.png)
+
+![Saborna crkva](models/saborna-crkva/preview.png)
 
 ## Using a model
 
