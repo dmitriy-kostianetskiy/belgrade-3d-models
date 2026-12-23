@@ -3,12 +3,12 @@ import sys
 import numpy as np, trimesh
 from trimesh.visual.material import PBRMaterial
 
-COLORS = {'wall':'#fff6e4','trim':'#f6d9b0','green':'#5fd0a8','greend':'#3fae8a',
-          'gold':'#ffc62e','glass':'#86c8f4','door':'#b9713f','stone':'#e9ded6',
-          'ink':'#453a5e','grass':'#a9d67a','leaf':'#74c365','trunk':'#96603f'}
+COLORS = {'wall':'#fff0cf','trim':'#f6a65f','green':'#4cc49d','greend':'#2f9c7c',
+          'gold':'#ffb81f','glass':'#62bde8','door':'#c2603f','stone':'#fbd9a6',
+          'ink':'#6d3f55','grass':'#c98f66','leaf':'#86c255','trunk':'#8d4f3d'}
 parts = {k: [] for k in COLORS}
 
-INK = 0.42
+INK = 0.44
 
 def add(color, v, f, outline=True):
     mesh = trimesh.Trimesh(np.array(v, float), np.array(f), process=False)
@@ -99,15 +99,21 @@ def arch_slab(color, angle, u0, u1, v, z0, w, h):
     add(color, verts, f)
 
 # plinth and steps
-cyl('grass', 0, 0, 0, 60, 1.6, 64)
-cyl('stone', 0, 0, 1.6, 49, 0.8, 64)
-for a in np.radians([22, 68, 112, 158, 202, 248, 292, 338]):
-    x, y = 54*np.cos(a), 54*np.sin(a)
-    cyl('trunk', x, y, 1.6, 1.1, 5, 8)
-    ball = trimesh.creation.icosphere(subdivisions=2, radius=4.6)
-    ball.apply_translation((x, y, 10))
-    add('leaf', ball.vertices, ball.faces, outline=False)
+def rounded_square(half, r):
+    pts = []
+    for k, (sx, sy) in enumerate([(1, 1), (-1, 1), (-1, -1), (1, -1)]):
+        pts += circle(sx*(half-r), sy*(half-r), r, 8, k*np.pi/2, (k+1)*np.pi/2, True)
+    return pts
 
+prism('grass', rounded_square(52, 16), 0, 0.9)
+prism('stone', rounded_square(49.5, 15), 0.9, 2.4)
+for sx in (-1, 1):
+    for sy in (-1, 1):
+        for x, y, r in [(42*sx, 42*sy, 4.6), (43*sx, 31*sy, 3.2), (31*sx, 43*sy, 3.2)]:
+            cyl('trunk', x, y, 2.4, 0.9, r, 8)
+            ball = trimesh.creation.icosphere(subdivisions=2, radius=r)
+            ball.apply_translation((x, y, 2.4 + r*1.7))
+            add('leaf', ball.vertices, ball.faces, outline=False)
 base = 2.4
 box('wall', 0, 0, base, 46, 46, 28)
 box('trim', 0, 0, base+28, 48, 48, 1.4)
@@ -188,17 +194,44 @@ cyl('wall', 0, 0, base+64.8, 4, 4, 16)
 dome('green', 0, 0, base+68.8, 4.4, 3.2, 24, 6)
 cross(0, 0, base+71.5, 8.6)
 
-scene = trimesh.Scene()
+HEADING = np.radians(-37.2)          # the church's axis, clockwise from east
+FOOTPRINT = 0.89                     # the real building is about 80 m square
+LIGHT = np.array([-0.45, 0.35, 0.82]); LIGHT /= np.linalg.norm(LIGHT)  # north-west, like the map's shadows
+SHADOW = np.array([150, 90, 105])    # shade towards plum rather than grey
+TONES = [0.0, 0.14, 0.29]
+
+place = trimesh.transformations.rotation_matrix(HEADING, (0, 0, 1)) @ np.diag([FOOTPRINT, FOOTPRINT, 1, 1])
 to_y_up = trimesh.transformations.rotation_matrix(-np.pi/2, (1, 0, 0))
+scene = trimesh.Scene()
 for name, meshes in parts.items():
+    if not meshes:
+        continue
     m = trimesh.util.concatenate(meshes)
-    m.unmerge_vertices()
-    m.apply_transform(to_y_up)
-    rgb = [int(COLORS[name][i:i+2], 16) for i in (1, 3, 5)] + [255]
-    m.visual = trimesh.visual.TextureVisuals(material=PBRMaterial(name=name, baseColorFactor=rgb,
-        metallicFactor=0.0, roughnessFactor=1.0,
-        emissiveFactor=[c/255*0.25 for c in rgb[:3]], doubleSided=True))
-    scene.add_geometry(m, geom_name=name)
+    m.apply_transform(place)
+    lit = m.face_normals @ LIGHT
+    tone = np.zeros(len(m.faces), int) if name == 'ink' else np.where(lit > 0.55, 0, np.where(lit > 0.05, 1, 2))
+    rgb = np.array([int(COLORS[name][i:i+2], 16) for i in (1, 3, 5)])
+    for level, mix in enumerate(TONES):
+        faces = np.flatnonzero(tone == level)
+        if not len(faces):
+            continue
+        piece = m.submesh([faces], append=True)
+        piece.unmerge_vertices()
+        piece.apply_transform(to_y_up)
+        colour = [*np.round(rgb*(1-mix) + rgb*SHADOW/255*mix).astype(int), 255]
+        key = f'{name}-{level}'
+        piece.visual = trimesh.visual.TextureVisuals(material=PBRMaterial(name=key, baseColorFactor=colour,
+            metallicFactor=0.0, roughnessFactor=1.0, doubleSided=True))
+        scene.add_geometry(piece, geom_name=key)
+
+def unlit(tree):
+    tree['extensionsUsed'] = ['KHR_materials_unlit']
+    for material in tree['materials']:
+        # glTF colour factors are linear; the colours above are the sRGB ones seen on screen
+        pbr = material['pbrMetallicRoughness']
+        pbr['baseColorFactor'] = [round(c ** 2.2, 5) for c in pbr['baseColorFactor'][:3]] + [1.0]
+        material['extensions'] = {'KHR_materials_unlit': {}}
+
 with open(sys.argv[1], 'wb') as fh:
-    fh.write(trimesh.exchange.gltf.export_glb(scene, include_normals=True))
+    fh.write(trimesh.exchange.gltf.export_glb(scene, tree_postprocessor=unlit))
 print('triangles', sum(len(g.faces) for g in scene.geometry.values()), 'size m', scene.extents.round(1))

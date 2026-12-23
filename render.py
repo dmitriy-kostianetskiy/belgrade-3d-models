@@ -5,7 +5,9 @@ from PIL import Image
 scene = trimesh.load(sys.argv[1])
 tris, cols = [], []
 for g in scene.geometry.values():
-    tris.append(g.triangles); cols.append(np.tile(g.visual.material.baseColorFactor[:3], (len(g.faces), 1)))
+    tris.append(g.triangles)
+    srgb = 255 * (g.visual.material.baseColorFactor[:3] / 255) ** (1 / 2.2)  # stored linear
+    cols.append(np.tile(srgb, (len(g.faces), 1)))
 tris, cols = np.vstack(tris), np.vstack(cols).astype(float)
 def view(az, el, W=1600):
     a, e = np.radians(az), np.radians(el)
@@ -19,8 +21,8 @@ def view(az, el, W=1600):
     n = np.cross(tris[:, 1]-tris[:, 0], tris[:, 2]-tris[:, 0]); n /= np.linalg.norm(n, axis=1, keepdims=True)+1e-9
     n[(n @ fwd) > 0] *= -1
     light = np.array([0.35, 0.8, 0.5]); light /= np.linalg.norm(light)
-    shade = 0.78 + 0.22*np.clip(n @ light, 0, 1)
-    img = np.zeros((W, W, 3)); img[:] = (190, 214, 196); z = np.full((W, W), np.inf)
+    shade = np.ones(len(tris))  # the models are unlit: their shading is in the colours
+    img = np.zeros((W, W, 3)); img[:] = (252, 230, 197); z = np.full((W, W), np.inf)
     for t, c, k in zip(p, cols, shade):
         x0, y0 = np.floor(t[:, :2].min(0)).astype(int).clip(0, W-1); x1, y1 = np.ceil(t[:, :2].max(0)).astype(int).clip(0, W-1)
         (ax, ay, az_), (bx, by, bz), (cx, cy, cz) = t

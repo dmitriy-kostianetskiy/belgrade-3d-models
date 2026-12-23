@@ -4,7 +4,7 @@ Cartoon-style 3D models of Belgrade landmarks, made to go with the [Toon Map Bel
 
 | Landmark | Latitude | Longitude | Model | Dataset |
 | --- | --- | --- | --- | --- |
-| Hram Svetog Save | 44.79806 | 20.46889 | [model.glb](https://raw.githubusercontent.com/dmitriy-kostianetskiy/belgrade-3d-models/main/models/hram-svetog-save/model.glb) | [point.csv](models/hram-svetog-save/point.csv) |
+| Hram Svetog Save | 44.798043 | 20.469163 | [model.glb](https://raw.githubusercontent.com/dmitriy-kostianetskiy/belgrade-3d-models/main/models/hram-svetog-save/model.glb) | [point.csv](models/hram-svetog-save/point.csv) |
 
 ![Hram Svetog Save](models/hram-svetog-save/preview.png)
 
