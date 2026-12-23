@@ -7,12 +7,24 @@ Cartoon-style 3D models of Belgrade landmarks, made to go with the [Toon Map Bel
 | Hram Svetog Save | 44.798049 | 20.469204 | [model.glb](https://raw.githubusercontent.com/dmitriy-kostianetskiy/belgrade-3d-models/main/models/hram-svetog-save/model.glb) | [point.csv](models/hram-svetog-save/point.csv) |
 | Beograđanka | 44.807192 | 20.463585 | [model.glb](https://raw.githubusercontent.com/dmitriy-kostianetskiy/belgrade-3d-models/main/models/beogradjanka/model.glb) | [point.csv](models/beogradjanka/point.csv) |
 | Dom Narodne skupštine | 44.811685 | 20.465916 | [model.glb](https://raw.githubusercontent.com/dmitriy-kostianetskiy/belgrade-3d-models/main/models/skupstina/model.glb) | [point.csv](models/skupstina/point.csv) |
+| Pobednik | 44.823029 | 20.447696 | [model.glb](https://raw.githubusercontent.com/dmitriy-kostianetskiy/belgrade-3d-models/main/models/pobednik/model.glb) | [point.csv](models/pobednik/point.csv) |
+| Zapadna kapija (Geneks) | 44.820322 | 20.404981 | [model.glb](https://raw.githubusercontent.com/dmitriy-kostianetskiy/belgrade-3d-models/main/models/geneks/model.glb) | [point.csv](models/geneks/point.csv) |
+| Avalski toranj | 44.696184 | 20.514439 | [model.glb](https://raw.githubusercontent.com/dmitriy-kostianetskiy/belgrade-3d-models/main/models/avalski-toranj/model.glb) | [point.csv](models/avalski-toranj/point.csv) |
+| Istočna kapija (Rudo) | 44.784430 | 20.512532 | [model.glb](https://raw.githubusercontent.com/dmitriy-kostianetskiy/belgrade-3d-models/main/models/rudo/model.glb) | [point.csv](models/rudo/point.csv) |
 
 ![Hram Svetog Save](models/hram-svetog-save/preview.png)
 
 ![Beograđanka](models/beogradjanka/preview.png)
 
 ![Dom Narodne skupštine](models/skupstina/preview.png)
+
+![Pobednik](models/pobednik/preview.png)
+
+![Zapadna kapija (Geneks)](models/geneks/preview.png)
+
+![Avalski toranj](models/avalski-toranj/preview.png)
+
+![Istočna kapija (Rudo)](models/rudo/preview.png)
 
 ## Using a model
 
@@ -22,7 +34,7 @@ Copy the model link in this form. A `github.com/.../raw/...` link does not load 
 https://raw.githubusercontent.com/dmitriy-kostianetskiy/belgrade-3d-models/main/models/<name>/model.glb
 ```
 
-Models are binary glTF, in metres, Y-up, with +X pointing east and the origin at ground level in the centre. A kepler.gl 3D layer draws one model for all its points, so each landmark has its own one-point dataset in `point.csv`: add it, create a 3D layer on it with the model's link, and keep the size scale at 1.
+Models are binary glTF, in metres, Y-up, with +X pointing east and the origin at ground level in the centre. A kepler.gl 3D layer draws one model for all its points, so each landmark has its own one-point dataset in `point.csv`: add it, create a 3D layer on it with the model's link, and keep the size scale at 1. The Victor is already drawn 2.5 times life size.
 
 ## Adding a model
 
