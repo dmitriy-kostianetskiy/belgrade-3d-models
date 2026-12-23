@@ -99,26 +99,19 @@ def arch_slab(color, angle, u0, u1, v, z0, w, h):
     add(color, verts, f)
 
 # plinth and steps
-def rounded_square(half, r):
-    pts = []
-    for k, (sx, sy) in enumerate([(1, 1), (-1, 1), (-1, -1), (1, -1)]):
-        pts += circle(sx*(half-r), sy*(half-r), r, 8, k*np.pi/2, (k+1)*np.pi/2, True)
-    return pts
-
-prism('grass', rounded_square(52, 16), 0, 0.9)
-prism('stone', rounded_square(49.5, 15), 0.9, 2.4)
-for sx in (-1, 1):
-    for sy in (-1, 1):
-        for x, y, r in [(42*sx, 42*sy, 4.6), (43*sx, 31*sy, 3.2), (31*sx, 43*sy, 3.2)]:
-            cyl('trunk', x, y, 2.4, 0.9, r, 8)
-            ball = trimesh.creation.icosphere(subdivisions=2, radius=r)
-            ball.apply_translation((x, y, 2.4 + r*1.7))
-            add('leaf', ball.vertices, ball.faces, outline=False)
-base = 2.4
+for a in np.radians([38, 52, 128, 142, 218, 232, 308, 322]):
+    x, y = 48*np.cos(a), 44*np.sin(a)
+    cyl('trunk', x, y, 0, 0.9, 4, 8)
+    ball = trimesh.creation.icosphere(subdivisions=2, radius=3.6)
+    ball.apply_translation((x, y, 6))
+    add('leaf', ball.vertices, ball.faces, outline=False)
+base = 0.0
 box('wall', 0, 0, base, 46, 46, 28)
 box('trim', 0, 0, base+28, 48, 48, 1.4)
 
+NORTH_SOUTH = 0.85   # the real footprint is about 91 m east to west and 77 m north to south
 for angle in np.arange(4) * np.pi / 2:
+    built = {name: len(meshes) for name, meshes in parts.items()}
     def q(u0, u1, v0, v1): return [placed(angle, u, v) for u, v in ((u0, v0), (u1, v0), (u1, v1), (u0, v1))]
     # arm of the cross and its great arched gable under a copper barrel vault
     prism('wall', q(22, 33, -16, 16), base, base+24)
@@ -150,10 +143,15 @@ for angle in np.arange(4) * np.pi / 2:
         for z in (6, 16):
             arch_slab('glass', angle, u-0.2, u+0.25, v, base+z, 3.6, 7)
 
+    if abs(np.sin(angle)) > 0.5:
+        for name, meshes in parts.items():
+            for mesh in meshes[built[name]:]:
+                mesh.vertices = mesh.vertices * (1, NORTH_SOUTH, 1)
+
 # corner bell towers
 for sx in (-1, 1):
     for sy in (-1, 1):
-        x, y = 27*sx, 27*sy
+        x, y = 22*sx, 19*sy
         box('wall', x, y, base, 12, 12, 32)
         for z in (15, 30.8):
             box('trim', x, y, base+z, 13.2, 13.2, 1.2)
@@ -171,10 +169,10 @@ for sx in (-1, 1):
         dome('green', x, y, base+41, 5.6, 6.5, 24, 7)
         cross(x, y, base+47, 6)
         # small dome between tower and main drum
-        cyl('wall', 16*sx, 16*sy, base+29, 6, 7, 16)
-        cyl('trim', 16*sx, 16*sy, base+36, 6.6, 0.8, 16)
-        dome('green', 16*sx, 16*sy, base+36.8, 6.2, 6, 24, 7)
-        cross(16*sx, 16*sy, base+42.4, 4)
+        cyl('wall', 14*sx, 12.5*sy, base+29, 6, 7, 16)
+        cyl('trim', 14*sx, 12.5*sy, base+36, 6.6, 0.8, 16)
+        dome('green', 14*sx, 12.5*sy, base+36.8, 6.2, 6, 24, 7)
+        cross(14*sx, 12.5*sy, base+42.4, 4)
 
 # main drum, dome, lantern, cross
 cyl('wall', 0, 0, base+29, 18.5, 17, 48)
@@ -194,13 +192,12 @@ cyl('wall', 0, 0, base+64.8, 4, 4, 16)
 dome('green', 0, 0, base+68.8, 4.4, 3.2, 24, 6)
 cross(0, 0, base+71.5, 8.6)
 
-HEADING = np.radians(-37.2)          # the church's axis, clockwise from east
-FOOTPRINT = 0.89                     # the real building is about 80 m square
+HEADING = np.radians(9.4)            # the walls in OpenStreetMap, counter-clockwise from east
 LIGHT = np.array([-0.45, 0.35, 0.82]); LIGHT /= np.linalg.norm(LIGHT)  # north-west, like the map's shadows
 SHADOW = np.array([150, 90, 105])    # shade towards plum rather than grey
 TONES = [0.0, 0.14, 0.29]
 
-place = trimesh.transformations.rotation_matrix(HEADING, (0, 0, 1)) @ np.diag([FOOTPRINT, FOOTPRINT, 1, 1])
+place = trimesh.transformations.rotation_matrix(HEADING, (0, 0, 1))
 to_y_up = trimesh.transformations.rotation_matrix(-np.pi/2, (1, 0, 0))
 scene = trimesh.Scene()
 for name, meshes in parts.items():
