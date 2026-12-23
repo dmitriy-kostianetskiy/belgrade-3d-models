@@ -1,82 +1,9 @@
-"""Cartoon Church of Saint Sava. Metres, x = east, y = north, z = up; exported as Y-up GLB."""
+"""Cartoon Church of Saint Sava."""
 import sys
-import numpy as np, trimesh
-from trimesh.visual.material import PBRMaterial
+from pathlib import Path
 
-COLORS = {'wall':'#fff0cf','trim':'#f6a65f','green':'#4cc49d','greend':'#2f9c7c',
-          'gold':'#ffb81f','glass':'#62bde8','door':'#c2603f','stone':'#fbd9a6',
-          'ink':'#6d3f55','grass':'#c98f66','leaf':'#86c255','trunk':'#8d4f3d'}
-parts = {k: [] for k in COLORS}
-
-INK = 0.44
-
-def add(color, v, f, outline=True):
-    mesh = trimesh.Trimesh(np.array(v, float), np.array(f), process=False)
-    parts[color].append(mesh)
-    if not outline or color in ('greend', 'gold'):
-        return
-    m = mesh.copy()
-    m.merge_vertices()
-    sharp = m.face_adjacency_edges[m.face_adjacency_angles > np.radians(40)]
-    edges, count = np.unique(m.edges_sorted, axis=0, return_counts=True)
-    for a, b in np.vstack([sharp, edges[count == 1]]):
-        p, q = m.vertices[a], m.vertices[b]
-        d = q - p
-        length = np.linalg.norm(d)
-        if length < 0.05:
-            continue
-        d /= length
-        s1 = np.cross(d, (0, 0, 1) if abs(d[2]) < 0.9 else (1, 0, 0))
-        s1 /= np.linalg.norm(s1)
-        s2 = np.cross(d, s1)
-        ring = [INK*(np.cos(t)*s1 + np.sin(t)*s2) for t in (0, 2.094, 4.189)]
-        bar = [p - d*INK*0.6 + r for r in ring] + [q + d*INK*0.6 + r for r in ring]
-        parts['ink'].append(trimesh.Trimesh(bar, [(0,1,4),(0,4,3),(1,2,5),(1,5,4),(2,0,3),(2,3,5)], process=False))
-
-def prism(color, poly, z0, z1):
-    """Extrudes a convex CCW polygon."""
-    n = len(poly)
-    v = [(x, y, z0) for x, y in poly] + [(x, y, z1) for x, y in poly]
-    f = []
-    for i in range(n):
-        j = (i + 1) % n
-        f += [(i, j, n + j), (i, n + j, n + i)]
-    for i in range(1, n - 1):
-        f += [(n, n + i, n + i + 1), (0, i + 1, i)]
-    add(color, v, f)
-
-def box(color, x, y, z0, w, d, h):
-    prism(color, [(x-w/2, y-d/2), (x+w/2, y-d/2), (x+w/2, y+d/2), (x-w/2, y+d/2)], z0, z0+h)
-
-def circle(x, y, r, n, a0=0.0, a1=2*np.pi, end=False):
-    a = np.linspace(a0, a1, n + 1 if end else n, endpoint=end)
-    return [(x + r*np.cos(t), y + r*np.sin(t)) for t in a]
-
-def cyl(color, x, y, z0, r, h, n=32):
-    prism(color, circle(x, y, r, n), z0, z0+h)
-
-def dome(color, x, y, z0, r, h, n=32, rings=8, a0=0.0, a1=2*np.pi):
-    """Dome surface; a0..a1 limits it to a sector (half dome over an apse)."""
-    full = abs(a1 - a0 - 2*np.pi) < 1e-6
-    cols = n if full else n + 1
-    v = []
-    for i in range(rings + 1):
-        t = i / rings * np.pi / 2
-        belly = 1 + 0.13*np.sin(2.2*t) if t < 1.42 else 1
-        v += [(px, py, z0 + h*1.15*np.sin(t)) for px, py in circle(x, y, max(r*np.cos(t)*belly, 0.01), n, a0, a1, not full)]
-    f = []
-    for i in range(rings):
-        for j in range(n):
-            a, b = i*cols + j, i*cols + (j+1) % cols
-            f += [(a, b, b+cols), (a, b+cols, a+cols)]
-    add(color, v, f)
-
-def cross(x, y, z, h):
-    h *= 1.15
-    t = h * 0.19
-    dome('gold', x, y, z, h*0.2, h*0.2, 12, 4)
-    box('gold', x, y, z, t, t, h)
-    box('gold', x, y, z + h*0.62, t, h*0.55, t)
+sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+from toon import *  # noqa: E402,F403
 
 def placed(angle, u, v):
     """Local (u = outwards from the centre, v = sideways) to world, for one of the four sides."""
@@ -192,43 +119,4 @@ cyl('wall', 0, 0, base+64.8, 4, 4, 16)
 dome('green', 0, 0, base+68.8, 4.4, 3.2, 24, 6)
 cross(0, 0, base+71.5, 8.6)
 
-HEADING = np.radians(9.4)            # the walls in OpenStreetMap, counter-clockwise from east
-LIGHT = np.array([-0.45, 0.35, 0.82]); LIGHT /= np.linalg.norm(LIGHT)  # north-west, like the map's shadows
-SHADOW = np.array([150, 90, 105])    # shade towards plum rather than grey
-TONES = [0.0, 0.14, 0.29]
-
-place = trimesh.transformations.rotation_matrix(HEADING, (0, 0, 1))
-to_y_up = trimesh.transformations.rotation_matrix(-np.pi/2, (1, 0, 0))
-scene = trimesh.Scene()
-for name, meshes in parts.items():
-    if not meshes:
-        continue
-    m = trimesh.util.concatenate(meshes)
-    m.apply_transform(place)
-    lit = m.face_normals @ LIGHT
-    tone = np.zeros(len(m.faces), int) if name == 'ink' else np.where(lit > 0.55, 0, np.where(lit > 0.05, 1, 2))
-    rgb = np.array([int(COLORS[name][i:i+2], 16) for i in (1, 3, 5)])
-    for level, mix in enumerate(TONES):
-        faces = np.flatnonzero(tone == level)
-        if not len(faces):
-            continue
-        piece = m.submesh([faces], append=True)
-        piece.unmerge_vertices()
-        piece.apply_transform(to_y_up)
-        colour = [*np.round(rgb*(1-mix) + rgb*SHADOW/255*mix).astype(int), 255]
-        key = f'{name}-{level}'
-        piece.visual = trimesh.visual.TextureVisuals(material=PBRMaterial(name=key, baseColorFactor=colour,
-            metallicFactor=0.0, roughnessFactor=1.0, doubleSided=True))
-        scene.add_geometry(piece, geom_name=key)
-
-def unlit(tree):
-    tree['extensionsUsed'] = ['KHR_materials_unlit']
-    for material in tree['materials']:
-        # glTF colour factors are linear; the colours above are the sRGB ones seen on screen
-        pbr = material['pbrMetallicRoughness']
-        pbr['baseColorFactor'] = [round(c ** 2.2, 5) for c in pbr['baseColorFactor'][:3]] + [1.0]
-        material['extensions'] = {'KHR_materials_unlit': {}}
-
-with open(sys.argv[1], 'wb') as fh:
-    fh.write(trimesh.exchange.gltf.export_glb(scene, tree_postprocessor=unlit))
-print('triangles', sum(len(g.faces) for g in scene.geometry.values()), 'size m', scene.extents.round(1))
+export(sys.argv[1], heading=9.4)  # the walls in OpenStreetMap, counter-clockwise from east
