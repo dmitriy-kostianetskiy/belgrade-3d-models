@@ -111,6 +111,19 @@ def extrude(color, poly, z0, z1):
         f += [(n + i, n + j, n + m), (i, m, j)]
     add(color, v, f)
 
+def loft(color, lower, upper, z0, z1, caps=True, outline=True):
+    """Joins two outlines of the same number of points. Caps need convex outlines."""
+    n = len(lower)
+    v = [(x, y, z0) for x, y in lower] + [(x, y, z1) for x, y in upper]
+    f = []
+    for i in range(n):
+        j = (i + 1) % n
+        f += [(i, j, n + j), (i, n + j, n + i)]
+    if caps:
+        for i in range(1, n - 1):
+            f += [(n, n + i, n + i + 1), (0, i + 1, i)]
+    add(color, v, f, outline)
+
 def edges(poly, shortest=0.0):
     """(start, direction, outward normal, length) of each wall of a counter-clockwise outline."""
     for a, b in zip(poly, poly[1:] + poly[:1]):

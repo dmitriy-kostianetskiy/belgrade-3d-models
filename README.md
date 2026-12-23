@@ -11,6 +11,12 @@ Cartoon-style 3D models of Belgrade landmarks, made to go with the [Toon Map Bel
 | Zapadna kapija (Geneks) | 44.820322 | 20.404981 | [model.glb](https://raw.githubusercontent.com/dmitriy-kostianetskiy/belgrade-3d-models/main/models/geneks/model.glb) | [point.csv](models/geneks/point.csv) |
 | Avalski toranj | 44.696184 | 20.514439 | [model.glb](https://raw.githubusercontent.com/dmitriy-kostianetskiy/belgrade-3d-models/main/models/avalski-toranj/model.glb) | [point.csv](models/avalski-toranj/point.csv) |
 | Istočna kapija (Rudo) | 44.784430 | 20.512532 | [model.glb](https://raw.githubusercontent.com/dmitriy-kostianetskiy/belgrade-3d-models/main/models/rudo/model.glb) | [point.csv](models/rudo/point.csv) |
+| Most na Adi | 44.794980 | 20.426296 | [model.glb](https://raw.githubusercontent.com/dmitriy-kostianetskiy/belgrade-3d-models/main/models/most-na-adi/model.glb) | [point.csv](models/most-na-adi/point.csv) |
+| Crkva Svetog Marka | 44.810532 | 20.469027 | [model.glb](https://raw.githubusercontent.com/dmitriy-kostianetskiy/belgrade-3d-models/main/models/sveti-marko/model.glb) | [point.csv](models/sveti-marko/point.csv) |
+| Hotel Moskva | 44.812856 | 20.460491 | [model.glb](https://raw.githubusercontent.com/dmitriy-kostianetskiy/belgrade-3d-models/main/models/hotel-moskva/model.glb) | [point.csv](models/hotel-moskva/point.csv) |
+| Kula Beograd | 44.805450 | 20.446735 | [model.glb](https://raw.githubusercontent.com/dmitriy-kostianetskiy/belgrade-3d-models/main/models/kula-beograd/model.glb) | [point.csv](models/kula-beograd/point.csv) |
+| Kula na Gardošu | 44.848307 | 20.409746 | [model.glb](https://raw.githubusercontent.com/dmitriy-kostianetskiy/belgrade-3d-models/main/models/kula-gardos/model.glb) | [point.csv](models/kula-gardos/point.csv) |
+| Palata Albanija | 44.815146 | 20.460052 | [model.glb](https://raw.githubusercontent.com/dmitriy-kostianetskiy/belgrade-3d-models/main/models/palata-albanija/model.glb) | [point.csv](models/palata-albanija/point.csv) |
 
 ![Hram Svetog Save](models/hram-svetog-save/preview.png)
 
@@ -25,6 +31,18 @@ Cartoon-style 3D models of Belgrade landmarks, made to go with the [Toon Map Bel
 ![Avalski toranj](models/avalski-toranj/preview.png)
 
 ![Istočna kapija (Rudo)](models/rudo/preview.png)
+
+![Most na Adi](models/most-na-adi/preview.png)
+
+![Crkva Svetog Marka](models/sveti-marko/preview.png)
+
+![Hotel Moskva](models/hotel-moskva/preview.png)
+
+![Kula Beograd](models/kula-beograd/preview.png)
+
+![Kula na Gardošu](models/kula-gardos/preview.png)
+
+![Palata Albanija](models/palata-albanija/preview.png)
 
 ## Using a model
 
