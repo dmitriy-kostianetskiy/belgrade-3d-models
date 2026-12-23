@@ -194,3 +194,45 @@ def export(path, heading=0.0):
     with open(path, 'wb') as fh:
         fh.write(trimesh.exchange.gltf.export_glb(scene, tree_postprocessor=unlit))
     print('triangles', sum(len(g.faces) for g in scene.geometry.values()), 'size m', scene.extents.round(1))
+
+COLORS.update({'yellow': '#ffd36a', 'dark': '#4a4060'})
+parts.update({'yellow': [], 'dark': []})
+
+def ball(color, x, y, z, rx, ry=None, rz=None):
+    m = trimesh.creation.icosphere(subdivisions=2)
+    add(color, m.vertices * (rx, ry or rx, rz or rx) + (x, y, z), m.faces, outline=False)
+
+def rod(color, p, q, r, n=8, r1=None, outline=False):
+    """A round bar from p to q, its radius going from r to r1."""
+    p, q = np.array(p, float), np.array(q, float)
+    d = (q - p)/np.linalg.norm(q - p)
+    s1 = np.cross(d, (0, 0, 1) if abs(d[2]) < 0.9 else (1, 0, 0))
+    s1 /= np.linalg.norm(s1)
+    s2 = np.cross(d, s1)
+    ring = [np.cos(t)*s1 + np.sin(t)*s2 for t in np.linspace(0, 2*np.pi, n, endpoint=False)]
+    v = [p + r*u for u in ring] + [q + (r if r1 is None else r1)*u for u in ring]
+    f = []
+    for i in range(n):
+        j = (i + 1) % n
+        f += [(i, j, n + j), (i, n + j, n + i)]
+    for i in range(1, n - 1):
+        f += [(n, n + i, n + i + 1), (0, i + 1, i)]
+    add(color, v, f, outline)
+
+def tree(x, y, s=1.0, z=0.0):
+    rod('trunk', (x, y, z), (x, y, z + 5*s), 1.0*s)
+    ball('leaf', x, y, z + 8*s, 4.2*s, rz=4.6*s)
+    ball('leaf', x + 2.2*s, y - 1.2*s, z + 6.6*s, 2.6*s)
+    ball('green', x - 2.0*s, y + 1.0*s, z + 9.6*s, 2.5*s)
+
+def rect(x, y, w, d, deg=0.0):
+    c, s = np.cos(np.radians(deg)), np.sin(np.radians(deg))
+    return [(x + u*c - v*s, y + u*s + v*c) for u, v in ((-w/2, -d/2), (w/2, -d/2), (w/2, d/2), (-w/2, d/2))]
+
+def ccw(poly):
+    a = sum(p[0]*q[1] - q[0]*p[1] for p, q in zip(poly, poly[1:] + poly[:1]))
+    return list(poly) if a > 0 else list(poly)[::-1]
+
+def shrink(poly, k, ky=None):
+    c = np.mean(poly, axis=0)
+    return [tuple(c + (np.array(p) - c)*(k, ky or k)) for p in poly]

@@ -21,6 +21,17 @@ Cartoon-style 3D models of Belgrade landmarks, made to go with the [Toon Map Bel
 | Muzej savremene umetnosti | 44.819578 | 20.442390 | [model.glb](https://raw.githubusercontent.com/dmitriy-kostianetskiy/belgrade-3d-models/main/models/muzej-savremene-umetnosti/model.glb) | [point.csv](models/muzej-savremene-umetnosti/point.csv) |
 | Stadion Rajko Mitić | 44.783156 | 20.464522 | [model.glb](https://raw.githubusercontent.com/dmitriy-kostianetskiy/belgrade-3d-models/main/models/stadion-rajko-mitic/model.glb) | [point.csv](models/stadion-rajko-mitic/point.csv) |
 | Saborna crkva | 44.818120 | 20.452243 | [model.glb](https://raw.githubusercontent.com/dmitriy-kostianetskiy/belgrade-3d-models/main/models/saborna-crkva/model.glb) | [point.csv](models/saborna-crkva/point.csv) |
+| Kalemegdan | 44.823514 | 20.449939 | [model.glb](https://raw.githubusercontent.com/dmitriy-kostianetskiy/belgrade-3d-models/main/models/kalemegdan/model.glb) | [point.csv](models/kalemegdan/point.csv) |
+| Trg republike | 44.816449 | 20.460080 | [model.glb](https://raw.githubusercontent.com/dmitriy-kostianetskiy/belgrade-3d-models/main/models/trg-republike/model.glb) | [point.csv](models/trg-republike/point.csv) |
+| Muzej Nikole Tesle | 44.805105 | 20.470700 | [model.glb](https://raw.githubusercontent.com/dmitriy-kostianetskiy/belgrade-3d-models/main/models/muzej-nikole-tesle/model.glb) | [point.csv](models/muzej-nikole-tesle/point.csv) |
+| Stara železnička stanica | 44.808599 | 20.455703 | [model.glb](https://raw.githubusercontent.com/dmitriy-kostianetskiy/belgrade-3d-models/main/models/stanica-glavna/model.glb) | [point.csv](models/stanica-glavna/point.csv) |
+| Beograd Centar (Prokop) | 44.793600 | 20.453100 | [model.glb](https://raw.githubusercontent.com/dmitriy-kostianetskiy/belgrade-3d-models/main/models/stanica-prokop/model.glb) | [point.csv](models/stanica-prokop/point.csv) |
+| Beogradska arena | 44.814133 | 20.421388 | [model.glb](https://raw.githubusercontent.com/dmitriy-kostianetskiy/belgrade-3d-models/main/models/beogradska-arena/model.glb) | [point.csv](models/beogradska-arena/point.csv) |
+| Astronomska opservatorija | 44.802875 | 20.512545 | [model.glb](https://raw.githubusercontent.com/dmitriy-kostianetskiy/belgrade-3d-models/main/models/opservatorija-zvezdara/model.glb) | [point.csv](models/opservatorija-zvezdara/point.csv) |
+| Beo zoo vrt | 44.825921 | 20.453685 | [model.glb](https://raw.githubusercontent.com/dmitriy-kostianetskiy/belgrade-3d-models/main/models/zoo-vrt/model.glb) | [point.csv](models/zoo-vrt/point.csv) |
+| Botanička bašta Jevremovac | 44.815882 | 20.473311 | [model.glb](https://raw.githubusercontent.com/dmitriy-kostianetskiy/belgrade-3d-models/main/models/botanicka-basta/model.glb) | [point.csv](models/botanicka-basta/point.csv) |
+| Parks | 7 points | see CSV | [model.glb](https://raw.githubusercontent.com/dmitriy-kostianetskiy/belgrade-3d-models/main/models/park/model.glb) | [point.csv](models/park/point.csv) |
+| Stadion Partizana | 44.788774 | 20.459068 | [model.glb](https://raw.githubusercontent.com/dmitriy-kostianetskiy/belgrade-3d-models/main/models/stadion-partizana/model.glb) | [point.csv](models/stadion-partizana/point.csv) |
 
 ![Hram Svetog Save](models/hram-svetog-save/preview.png)
 
@@ -55,6 +66,28 @@ Cartoon-style 3D models of Belgrade landmarks, made to go with the [Toon Map Bel
 ![Stadion Rajko Mitić](models/stadion-rajko-mitic/preview.png)
 
 ![Saborna crkva](models/saborna-crkva/preview.png)
+
+![Kalemegdan](models/kalemegdan/preview.png)
+
+![Trg republike](models/trg-republike/preview.png)
+
+![Muzej Nikole Tesle](models/muzej-nikole-tesle/preview.png)
+
+![Stara železnička stanica](models/stanica-glavna/preview.png)
+
+![Beograd Centar (Prokop)](models/stanica-prokop/preview.png)
+
+![Beogradska arena](models/beogradska-arena/preview.png)
+
+![Astronomska opservatorija](models/opservatorija-zvezdara/preview.png)
+
+![Beo zoo vrt](models/zoo-vrt/preview.png)
+
+![Botanička bašta Jevremovac](models/botanicka-basta/preview.png)
+
+![Parks](models/park/preview.png)
+
+![Stadion Partizana](models/stadion-partizana/preview.png)
 
 ## Using a model
 
