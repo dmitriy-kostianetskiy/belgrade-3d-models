@@ -32,6 +32,15 @@ Cartoon-style 3D models of Belgrade landmarks, made to go with the [Toon Map Bel
 | Botanička bašta Jevremovac | 44.815882 | 20.473311 | [model.glb](https://raw.githubusercontent.com/dmitriy-kostianetskiy/belgrade-3d-models/main/models/botanicka-basta/model.glb) | [point.csv](models/botanicka-basta/point.csv) |
 | Parks | 7 points | see CSV | [model.glb](https://raw.githubusercontent.com/dmitriy-kostianetskiy/belgrade-3d-models/main/models/park/model.glb) | [point.csv](models/park/point.csv) |
 | Stadion Partizana | 44.788774 | 20.459068 | [model.glb](https://raw.githubusercontent.com/dmitriy-kostianetskiy/belgrade-3d-models/main/models/stadion-partizana/model.glb) | [point.csv](models/stadion-partizana/point.csv) |
+| Lime trees | 60 points | see CSV | [model.glb](https://raw.githubusercontent.com/dmitriy-kostianetskiy/belgrade-3d-models/main/models/lipe/model.glb) | [point.csv](models/lipe/point.csv) |
+| Conifers | 60 points | see CSV | [model.glb](https://raw.githubusercontent.com/dmitriy-kostianetskiy/belgrade-3d-models/main/models/cetinari/model.glb) | [point.csv](models/cetinari/point.csv) |
+| Poplars | 40 points | see CSV | [model.glb](https://raw.githubusercontent.com/dmitriy-kostianetskiy/belgrade-3d-models/main/models/topole/model.glb) | [point.csv](models/topole/point.csv) |
+| Willows | 38 points | see CSV | [model.glb](https://raw.githubusercontent.com/dmitriy-kostianetskiy/belgrade-3d-models/main/models/vrbe/model.glb) | [point.csv](models/vrbe/point.csv) |
+| Small houses | 60 points | see CSV | [model.glb](https://raw.githubusercontent.com/dmitriy-kostianetskiy/belgrade-3d-models/main/models/kucice/model.glb) | [point.csv](models/kucice/point.csv) |
+| Old town houses | 13 points | see CSV | [model.glb](https://raw.githubusercontent.com/dmitriy-kostianetskiy/belgrade-3d-models/main/models/stare-kuce/model.glb) | [point.csv](models/stare-kuce/point.csv) |
+| Splavovi (river rafts) | 23 points | see CSV | [model.glb](https://raw.githubusercontent.com/dmitriy-kostianetskiy/belgrade-3d-models/main/models/splav/model.glb) | [point.csv](models/splav/point.csv) |
+| Sailboats | 16 points | see CSV | [model.glb](https://raw.githubusercontent.com/dmitriy-kostianetskiy/belgrade-3d-models/main/models/jedrilice/model.glb) | [point.csv](models/jedrilice/point.csv) |
+| Hot air balloons | 6 points | see CSV | [model.glb](https://raw.githubusercontent.com/dmitriy-kostianetskiy/belgrade-3d-models/main/models/balon/model.glb) | [point.csv](models/balon/point.csv) |
 
 ![Hram Svetog Save](models/hram-svetog-save/preview.png)
 
@@ -88,6 +97,26 @@ Cartoon-style 3D models of Belgrade landmarks, made to go with the [Toon Map Bel
 ![Parks](models/park/preview.png)
 
 ![Stadion Partizana](models/stadion-partizana/preview.png)
+
+![Lime trees](models/lipe/preview.png)
+
+![Conifers](models/cetinari/preview.png)
+
+![Poplars](models/topole/preview.png)
+
+![Willows](models/vrbe/preview.png)
+
+![Small houses](models/kucice/preview.png)
+
+![Old town houses](models/stare-kuce/preview.png)
+
+![Splavovi (river rafts)](models/splav/preview.png)
+
+![Sailboats](models/jedrilice/preview.png)
+
+![Hot air balloons](models/balon/preview.png)
+
+Decoration points were scattered over parks, woods, water and houses from OpenStreetMap (© OpenStreetMap contributors).
 
 ## Using a model
 
